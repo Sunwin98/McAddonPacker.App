@@ -1,0 +1,171 @@
+﻿<Window x:Class="McAddonPacker.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:McAddonPacker.App"
+        mc:Ignorable="d"
+        Title="MCAddon Packer"
+        Width="900"
+        Height="620"
+        MinWidth="760"
+        MinHeight="520"
+        Background="#F4EFE8"
+        FontFamily="Bahnschrift"
+        Loaded="Window_Loaded">
+    <Window.Resources>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#FFF9F2" />
+        <SolidColorBrush x:Key="PanelBrush" Color="#FFE8D5" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#0F766E" />
+        <SolidColorBrush x:Key="AccentSoftBrush" Color="#D5F4EE" />
+        <SolidColorBrush x:Key="TextBrush" Color="#1F2937" />
+        <Style TargetType="Border">
+            <Setter Property="CornerRadius" Value="20" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="0,0,12,0" />
+            <Setter Property="Padding" Value="16,10" />
+            <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="18" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="18" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#1F2937" Padding="24">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock FontSize="30" FontWeight="SemiBold" Foreground="#FFF7ED" Text="MCAddon Packer" />
+                    <TextBlock Margin="0,8,0,0"
+                               MaxWidth="560"
+                               Foreground="#D6D3D1"
+                               TextWrapping="Wrap"
+                               Text="Turn behavior and resource pack folders into a single .mcaddon archive, either from this window or directly from Explorer." />
+                </StackPanel>
+
+                <Border Grid.Column="1"
+                        Padding="14,10"
+                        Background="#134E4A"
+                        VerticalAlignment="Top">
+                    <TextBlock Foreground="#CCFBF1" FontWeight="SemiBold" Text="Windows Explorer Ready" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="18" />
+                <ColumnDefinition Width="3*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{StaticResource SurfaceBrush}" Padding="18">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextBrush}"
+                               Text="Selected folders" />
+                    <TextBlock DockPanel.Dock="Top"
+                               Margin="0,6,0,14"
+                               Foreground="#57534E"
+                               TextWrapping="Wrap"
+                               Text="Add a BP folder, an RP folder, or a parent folder that contains both." />
+                    <ListBox x:Name="SelectedPathsListBox"
+                             Background="#FFFCF8"
+                             BorderBrush="#E7D8C6"
+                             Foreground="{StaticResource TextBrush}"
+                             HorizontalContentAlignment="Stretch" />
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Background="{StaticResource PanelBrush}" Padding="18">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextBrush}"
+                               Text="Detected packs" />
+                    <TextBlock DockPanel.Dock="Top"
+                               Margin="0,6,0,14"
+                               Foreground="#57534E"
+                               TextWrapping="Wrap"
+                               Text="The app reads manifest.json to decide whether each folder is a behavior pack or a resource pack." />
+                    <ListView x:Name="DetectedPacksListView"
+                              Background="#FFF7ED"
+                              BorderBrush="#E7D8C6"
+                              Foreground="{StaticResource TextBrush}">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Width="190" Header="Name" DisplayMemberBinding="{Binding Name}" />
+                                <GridViewColumn Width="110" Header="Type" DisplayMemberBinding="{Binding Type}" />
+                                <GridViewColumn Width="260" Header="Folder" DisplayMemberBinding="{Binding FolderPath}" />
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="4" Background="{StaticResource SurfaceBrush}" Padding="18">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0">
+                    <TextBlock x:Name="StatusTextBlock"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextBrush}"
+                               Text="Choose one or more folders to begin." />
+                    <TextBlock x:Name="OutputPathTextBlock"
+                               Margin="0,8,0,0"
+                               Foreground="#57534E"
+                               TextWrapping="Wrap"
+                               Text="No output file yet." />
+                </StackPanel>
+
+                <ProgressBar x:Name="PackProgressBar"
+                             Grid.Row="1"
+                             Grid.ColumnSpan="2"
+                             Height="16"
+                             Margin="0,16,0,16"
+                             IsIndeterminate="False"
+                             Minimum="0"
+                             Maximum="1"
+                             Value="0" />
+
+                <StackPanel Grid.Row="2"
+                            Grid.Column="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right">
+                    <Button x:Name="BrowseButton" Content="Add Folder" Click="BrowseButton_Click" />
+                    <Button x:Name="ClearButton" Content="Clear" Click="ClearButton_Click" />
+                    <Button x:Name="OpenOutputButton" Content="Show Output" Click="OpenOutputButton_Click" IsEnabled="False" />
+                    <Button x:Name="PackButton" Content="Pack .mcaddon" Click="PackButton_Click" Margin="0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
